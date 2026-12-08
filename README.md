@@ -13,7 +13,9 @@ No upload, no account, no server-side processing. The file is read with `File.ar
 
 1. `gifuct-js` decodes the blocks.
 2. `composeFrames()` applies each frame's disposal method and pastes the partial patches onto a full RGBA canvas, so every frame is a complete image.
-3. `compressToTarget()` tries a fixed ladder — keep all frames at 256 colours, then 128, then drop every other frame, then scale to 0.75 / 0.6 / 0.5 / 0.4 / 0.25 — and stops at the first result that fits the target.
+3. If the source already fits the target, the original bytes are returned untouched — re-encoding a 306 KB file to satisfy a 10 MB ceiling would only make it bigger.
+
+4. `compressToTarget()` tries a fixed ladder — keep all frames at 256 colours, then 128, then drop every other frame, then scale to 0.75 / 0.6 / 0.5 / 0.4 / 0.25 — and stops at the first result that fits the target.
 
 ## One trap worth writing down
 
@@ -41,7 +43,7 @@ Astro static build, deployed to Cloudflare Pages.
 npm install
 npm run verify       # 44 static checks on the built HTML
 npm test             # 11 tests on the GIF core
-npm run test:browser # 16 Playwright checks on both tool pages
+npm run test:browser # 19 Playwright checks on both tool pages
 npm run deploy       # runs all three, then uploads dist
 ```
 

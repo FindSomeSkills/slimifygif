@@ -16,8 +16,17 @@ const meta = document.querySelector('#meta');
 let base = null;
 let name = 'image.gif';
 let url = null;
+let sourceBuf = null;
 
 const kb = (n) => (n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(2) + ' MB' : Math.round(n / 1024) + ' KB');
+
+// 任何一项改动都没选，就是原文件；这时不重编码，直接给回原文件
+function isDirty() {
+  return Number(rotateSel.value) !== 0
+    || Number(speedSel.value) !== 1
+    || reverseBox.checked
+    || Number(thinSel.value) >= 2;
+}
 
 function apply() {
   if (!base) return null;
@@ -42,6 +51,7 @@ async function loadFile(file) {
   status.textContent = 'Reading file…';
   try {
     const buf = new Uint8Array(await file.arrayBuffer());
+    sourceBuf = buf;
     base = composeFrames(decodeGif(buf));
     preview(apply());
     status.textContent = 'Loaded. Change the options, then export.';
@@ -79,13 +89,16 @@ runBtn.addEventListener('click', async () => {
   status.textContent = 'Rendering…';
   await new Promise((r) => setTimeout(r, 30));
   try {
-    const bytes = encodeGif(she, 256);
+    const unchanged = !isDirty() && sourceBuf;
+    const bytes = unchanged ? sourceBuf : encodeGif(she, 256);
     if (url) URL.revokeObjectURL(url);
     url = URL.createObjectURL(new Blob([bytes], { type: 'image/gif' }));
     download.href = url;
-    download.download = name.replace(/\.gif$/i, '') + '-edited.gif';
+    download.download = unchanged ? name : name.replace(/\.gif$/i, '') + '-edited.gif';
     download.hidden = false;
-    status.textContent = `Ready: ${kb(bytes.length)}, ${she.frames.length} frames.`;
+    status.textContent = unchanged
+      ? `Nothing changed — here is your file, ${kb(bytes.length)}, untouched.`
+      : `Ready: ${kb(bytes.length)}, ${she.frames.length} frames.`;
   } catch (err) {
     console.error('[editor] export failed', err);
     status.textContent = 'Export failed on this file.';

@@ -173,7 +173,7 @@ try {
   const metaText = (await page.textContent('#meta')) || '';
   check('首页：文件被读成 GIF', /frames/.test(metaText), metaText.trim());
 
-  for (const [label, value, target] of [['200 KB', '204800', 200 * 1024], ['1 MB', '1048576', 1024 * 1024]]) {
+  for (const [label, value, target] of [['200 KB', '204800', 200 * 1024], ['10 MB', '10485760', 10 * 1024 * 1024]]) {
     await page.selectOption('#target', value);
     await page.click('#run');
     await page.waitForFunction(() => {
@@ -183,10 +183,18 @@ try {
     }, null, { timeout: 60000 });
     const status = ((await page.textContent('#status')) || '').trim();
     const dl = await readDownload(page);
-    const done = /^Done:/.test(status);
-    check(`首页：压到 ${label} 出结果`, done, status.slice(0, 90));
-    check(`首页：${label} 产物是真 GIF`, !!dl && dl.magic === 'GIF89a' || dl?.magic === 'GIF87a', dl ? `${dl.magic} ${dl.bytes} 字节 ${dl.name}` : '没有下载按钮');
-    if (dl) check(`首页：${label} 不超目标`, dl.bytes <= target, `${dl.bytes} ≤ ${target}`);
+    const needsWork = FILE_BYTES > target;
+    check(`首页：${label} 产物是真 GIF`, dl?.magic === 'GIF89a' || dl?.magic === 'GIF87a', dl ? `${dl.magic} ${dl.bytes} 字节 ${dl.name}` : '没有下载按钮');
+    if (needsWork) {
+      // 源文件大于目标：必须真的压下来，且绝不能比原文件大
+      check(`首页：压到 ${label} 出结果`, /^Done:|^This pass could not/.test(status), status.slice(0, 90));
+      if (dl) check(`首页：${label} 不超目标`, dl.bytes <= target, `${dl.bytes} ≤ ${target}`);
+      if (dl) check(`首页：${label} 比源文件小`, dl.bytes < FILE_BYTES, `${dl.bytes} < ${FILE_BYTES}`);
+    } else {
+      // 源文件本来就小于目标：不许重编码，不许变大
+      check(`首页：源文件小于 ${label} 时不重编码`, /^Already /.test(status), status.slice(0, 90));
+      if (dl) check(`首页：${label} 原样返回没有变大`, dl.bytes === FILE_BYTES, `${dl.bytes} vs 源 ${FILE_BYTES}`);
+    }
   }
   check('首页：浏览器控制台无报错', errors.length === 0, errors.slice(0, 3).join(' | '));
   await page.close();
@@ -206,14 +214,26 @@ try {
     const b = document.querySelector('#run');
     return b && !b.disabled;
   }, null, { timeout: 30000 });
-  await page.click('#run');
-  await page.waitForFunction(() => {
+  const idle = () => page.waitForFunction(() => {
     const s = document.querySelector('#status');
     return s && !/Rendering/.test(s.textContent);
   }, null, { timeout: 60000 });
+
+  // 不改任何选项：应当原样返回，不重编码
+  await page.click('#run');
+  await idle();
+  const s1 = ((await page.textContent('#status')) || '').trim();
+  const d1 = await readDownload(page);
+  check('编辑页：不改选项时原样返回', /^Nothing changed/.test(s1), s1.slice(0, 90));
+  check('编辑页：原样返回体积不变', d1?.bytes === FILE_BYTES, d1 ? `${d1.bytes} vs 源 ${FILE_BYTES}` : '没有下载按钮');
+
+  // 真改一项再导出
+  await page.selectOption('#rotate', '90');
+  await page.click('#run');
+  await idle();
   const status = ((await page.textContent('#status')) || '').trim();
   const dl = await readDownload(page);
-  check('编辑页：导出出结果', /^Ready:/.test(status), status.slice(0, 90));
+  check('编辑页：旋转后导出出结果', /^Ready:/.test(status), status.slice(0, 90));
   check('编辑页：产物是真 GIF', dl?.magic === 'GIF89a' || dl?.magic === 'GIF87a', dl ? `${dl.magic} ${dl.bytes} 字节` : '没有下载按钮');
   check('编辑页：浏览器控制台无报错', errors.length === 0, errors.slice(0, 3).join(' | '));
   await page.close();

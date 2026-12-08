@@ -11,10 +11,22 @@ const meta = document.querySelector('#meta');
 
 let current = null;
 let sourceName = 'image.gif';
+let sourceBuf = null;
+let sourceBytes = 0;
 let lastBytes = null;
 let lastUrl = null;
 
 const kb = (n) => (n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(2) + ' MB' : Math.round(n / 1024) + ' KB');
+
+function showResult(bytes, filename, message) {
+  lastBytes = bytes;
+  if (lastUrl) URL.revokeObjectURL(lastUrl);
+  lastUrl = URL.createObjectURL(new Blob([bytes], { type: 'image/gif' }));
+  download.href = lastUrl;
+  download.download = filename;
+  download.hidden = false;
+  status.textContent = message;
+}
 
 function paint(she) {
   const { width, height, frames } = she;
@@ -31,6 +43,8 @@ async function loadFile(file) {
   status.textContent = 'Reading file…';
   try {
     const buf = new Uint8Array(await file.arrayBuffer());
+    sourceBuf = buf;
+    sourceBytes = buf.length;
     const decoded = decodeGif(buf);
     current = composeFrames(decoded);
     paint(current);
@@ -66,17 +80,27 @@ runBtn.addEventListener('click', async () => {
   await new Promise((r) => setTimeout(r, 30));
   try {
     const targetBytes = Number(targetSel.value);
+
+    // 源文件本来就小于目标：不重编码。重编码只会把它变大。
+    if (sourceBytes && sourceBytes <= targetBytes) {
+      showResult(sourceBuf, sourceName, `Already ${kb(sourceBytes)} — under the ${kb(targetBytes)} target. Nothing to shrink.`);
+      return;
+    }
+
     const out = compressToTarget(current, targetBytes);
-    lastBytes = out.bytes;
-    if (lastUrl) URL.revokeObjectURL(lastUrl);
-    lastUrl = URL.createObjectURL(new Blob([lastBytes], { type: 'image/gif' }));
-    download.href = lastUrl;
-    download.download = sourceName.replace(/\.gif$/i, '') + '-smaller.gif';
-    download.hidden = false;
-    const hit = lastBytes.length <= targetBytes;
-    status.textContent = hit
-      ? `Done: ${kb(lastBytes.length)} (target ${kb(targetBytes)}), ${out.step === 1 ? 'every frame kept' : 'frames thinned ×' + out.step}.`
-      : `Smallest this pass reached: ${kb(lastBytes.length)} — above the ${kb(targetBytes)} target. Drop to a smaller size or thin more frames.`;
+    let bytes = out.bytes;
+    let message = bytes.length <= targetBytes
+      ? `Done: ${kb(bytes.length)} (target ${kb(targetBytes)}), ${out.step === 1 ? 'every frame kept' : 'frames thinned ×' + out.step}.`
+      : `Smallest this pass reached: ${kb(bytes.length)} — above the ${kb(targetBytes)} target. Drop to a smaller size or thin more frames.`;
+
+    // 压缩工具不该把文件弄大：重编码反而更大时交回原文件
+    if (sourceBytes && bytes.length >= sourceBytes) {
+      bytes = sourceBuf;
+      message = `This pass could not get below your ${kb(sourceBytes)} file — kept the original.`;
+    }
+
+    const name = bytes === sourceBuf ? sourceName : sourceName.replace(/\.gif$/i, '') + '-smaller.gif';
+    showResult(bytes, name, message);
   } catch (err) {
     console.error('[compress] failed', err);
     status.textContent = 'Compression failed on this file.';
