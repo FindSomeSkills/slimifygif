@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = 'About slimifygif — Two GIF Tools, No Upload, No Account';
+const description =
+  'Who runs slimifygif, why the tools run in the browser instead of on a server, and what the site does and does not claim.';
+---
+<Base title={title} description={description} path="/about/">
+  <h1>About this site</h1>
+
+  <h2>What it is</h2>
+  <p>
+    slimifygif is two small tools for GIF files: one makes a file smaller, one edits a file you already
+    have. Both run entirely inside the browser tab. There is no account to create, no file uploaded to
+    a server, and no watermark added to the result.
+  </p>
+
+  <h2>Who runs it</h2>
+  <p>
+    An independent developer who builds small, free browser-based tools.
+  </p>
+  <p>
+    That is the whole team. It also means there is no support desk: questions go to one person, and the
+    answers come back when that person has read them.
+  </p>
+
+  <h2>Why it exists</h2>
+  <p>
+    The tools that rank for this kind of job tend to do three things that get in the way. They ask you
+    to create an account before the first download. They put the file on their server, which means
+    waiting for an upload and trusting someone else's retention policy. Or they fill the page with
+    interstitials that appear exactly when you are trying to hit the download button.
+  </p>
+  <p>
+    A GIF is a small file and a browser is capable of decoding it. Once that is true, none of the three
+    is necessary. The whole point of this site is to do the work locally and get out of the way.
+  </p>
+
+  <h2>What the site claims, and what it does not</h2>
+  <p>
+    It claims the tools run locally, and that is testable: open the page, disconnect from the network,
+    and the tools still work. It claims the output is a normal GIF file that plays anywhere, which you
+    can verify by opening the download in any viewer.
+  </p>
+  <p>
+    It does not claim a fixed compression ratio. How much smaller a file gets depends on the source
+    animation, and the page reports the real result each time rather than quoting a promise. It does
+    not claim clinical or professional anything — these are file utilities.
+  </p>
+
+  <h2>History</h2>
+  <p>
+    The site went live in December 2026 with two tools and five pages. There is no funding, no team,
+    and no roadmap beyond keeping the two tools working and adding a page when a genuine gap in the
+    tools appears.
+  </p>
+
+  <h2>Privacy in one line</h2>
+  <p>
+    Your files stay in your browser. The details — including what a future advertising partner might
+    set — are on the <a href="/privacy/">privacy page</a>.
+  </p>
+</Base>

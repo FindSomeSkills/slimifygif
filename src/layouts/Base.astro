@@ -1,0 +1,91 @@
+---
+import { SITE, NAV } from '../lib/site.mjs';
+import '../styles/site.css';
+
+const { title, description, path, noindex = false } = Astro.props;
+const canonical = new URL(path, SITE.url).href;
+const year = 2026;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <meta property="og:type" content="website" />}
+    {!noindex && <meta property="og:site_name" content={SITE.name} />}
+    {!noindex && <meta property="og:title" content={title} />}
+    {!noindex && <meta property="og:description" content={description} />}
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // 默认浅色，不跟随系统；三态存在 localStorage。
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        var t = saved === 'dark' || saved === 'system' ? saved : 'light';
+        if (t === 'system') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-head">
+      <a class="brand" href="/">{SITE.name}</a>
+      <nav aria-label="Main">
+        {NAV.map((item) => (
+          <a href={item.href} aria-current={item.href === path ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+      <button id="theme-toggle" type="button" aria-label="Switch colour theme">Light</button>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <p>{SITE.name} — GIF tools that run entirely in your browser.</p>
+      <p class="foot-links">
+        <a href="/">Compressor</a>
+        <a href="/gif-editor/">Editor</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </p>
+      <p class="foot-copy">© {year} {SITE.name}</p>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('theme-toggle');
+      const order = ['light', 'dark', 'system'];
+      function label() {
+        const v = localStorage.getItem('theme') || 'light';
+        btn.textContent = v[0].toUpperCase() + v.slice(1);
+      }
+      function apply(v) {
+        const real = v === 'system'
+          ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : v;
+        document.documentElement.setAttribute('data-theme', real);
+        localStorage.setItem('theme', v);
+        label();
+      }
+      label();
+      btn.addEventListener('click', () => {
+        const cur = localStorage.getItem('theme') || 'light';
+        apply(order[(order.indexOf(cur) + 1) % order.length]);
+      });
+    </script>
+  </body>
+</html>

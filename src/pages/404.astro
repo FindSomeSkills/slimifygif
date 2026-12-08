@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'Page not found — slimifygif';
+const description = 'That page does not exist. The two tools live on the home page and the editor page.';
+---
+<Base title={title} description={description} path="/404/" noindex={true}>
+  <h1>That page is not here</h1>
+  <p class="lede">
+    The address you opened does not match a page on this site. The two tools are one click away:
+  </p>
+  <ul>
+    <li><a href="/">GIF compressor</a> — make a file smaller in the browser.</li>
+    <li><a href="/gif-editor/">GIF editor</a> — rotate, retime or thin a file you already have.</li>
+  </ul>
+</Base>

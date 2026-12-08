@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = 'GIF Editor — Rotate, Retime and Trim a GIF You Have';
+const description =
+  'A GIF editor for a file you already have: rotate it, change its speed, play it backwards, thin frames, then export. No upload, no account.';
+---
+<Base title={title} description={description} path="/gif-editor/">
+  <h1>A GIF editor for the file you already have</h1>
+  <p class="lede">
+    Open an animation you downloaded or made elsewhere, change it in place, and export. This page does
+    not create animations from scratch and does not build one from video or photos — it edits what you
+    bring.
+  </p>
+
+  <section class="tool" aria-labelledby="editor-tool-heading">
+    <h2 id="editor-tool-heading" class="sans" style="margin-top:0;font-size:1.05rem">Open a GIF and edit it</h2>
+    <div class="drop" id="drop">
+      <span>Drop a GIF here, or choose a file</span>
+      <label class="file-btn" for="file">Choose a file</label>
+      <input id="file" type="file" accept="image/gif" />
+    </div>
+    <p class="status" id="meta">GIF only. The file stays in this tab.</p>
+
+    <div class="tool-row">
+      <label for="rotate">Rotate</label>
+      <select id="rotate">
+        <option value="0" selected>None</option>
+        <option value="90">90° clockwise</option>
+        <option value="180">180°</option>
+        <option value="270">90° anticlockwise</option>
+      </select>
+
+      <label for="speed">Speed</label>
+      <select id="speed">
+        <option value="0.5">Half speed</option>
+        <option value="1" selected>Original</option>
+        <option value="2">Double speed</option>
+        <option value="4">Four times</option>
+      </select>
+
+      <label for="thin">Frames</label>
+      <select id="thin">
+        <option value="1" selected>Keep every frame</option>
+        <option value="2">Keep every 2nd</option>
+        <option value="3">Keep every 3rd</option>
+      </select>
+
+      <label><input id="reverse" type="checkbox" /> Play backwards</label>
+    </div>
+
+    <div class="tool-row">
+      <button class="primary" id="run" type="button" disabled>Export edited GIF</button>
+      <a id="download" class="ghost" hidden download>Download</a>
+    </div>
+
+    <canvas id="preview" class="preview" width="320" height="240" aria-label="First frame of the loaded GIF"></canvas>
+    <p class="status" id="status">No file loaded yet.</p>
+  </section>
+
+  <div class="ad-slot" data-ad="inline" aria-hidden="true"><!-- ad slot: inline, below the tool --></div>
+
+  <h2>How to edit an existing GIF</h2>
+  <ol>
+    <li>Load the file you already have. The first frame appears on the canvas as soon as it is decoded, so you can confirm it is the right animation before changing anything.</li>
+    <li>Set the options. Rotation is applied to every frame; speed changes the delay between frames; thinning drops every second or third frame; playing backwards reverses the frame order.</li>
+    <li>Press export. The page re-encodes the result in the tab and hands you a download. Nothing is queued, and closing the page throws the work away.</li>
+  </ol>
+
+  <h2>Three things that surprise people when editing a GIF</h2>
+  <h3>The file can get bigger, not smaller</h3>
+  <p>
+    Re-encoding rebuilds the colour table for every frame. A source that was optimised frame by frame
+    can come back slightly larger even though nothing visible changed. If the size matters, run the
+    result through the <a href="/">GIF compressor</a> afterwards. This page does not try to hide that
+    by quoting a percentage it cannot guarantee.
+  </p>
+  <h3>The timing changes when you thin frames</h3>
+  <p>
+    Dropping every second frame halves the number of pictures but keeps each remaining frame's delay,
+    so the animation plays at the same total length with half the smoothness. If instead you want it to
+    play faster overall, change the speed setting rather than thinning — they look different, and mixing
+    them up is the usual reason an export feels wrong.
+  </p>
+  <h3>An export that looks frozen</h3>
+  <p>
+    Some GIFs store only the part of the picture that changed between frames. When such a file is
+    re-encoded the unchanged areas can be written as transparent, and a viewer that fills transparency
+    with white makes it look broken. If the export looks like a still image, try the 180° rotation
+    first — it forces a clean rebuild of every frame — and export again.
+  </p>
+  <p>
+    A related case: a file with a single frame is not really an animation, and running it through an
+    editor can change its delay in ways that some viewers render only once. If the source is a still
+    image saved with a GIF extension, the original file is the better copy to keep.
+  </p>
+
+  <h2>What this editor does not do</h2>
+  <p>
+    It does not cut a rectangle out of the frame, it does not add captions or stickers, and it does not
+    assemble a new animation from separate images. Those are separate jobs with separate pages, and
+    listing them here as buttons that do nothing would waste your time. The options on this page are the
+    ones that actually run.
+  </p>
+
+  <div class="faq">
+    <h2>Questions</h2>
+
+    <details>
+      <summary>Does the file leave my computer?</summary>
+      <p>
+        No. It is read with the browser's file API, decoded in this tab, and re-encoded in this tab.
+        There is no server side to this tool, so there is nowhere for the file to go.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can I use this GIF editor on a file I did not make?</summary>
+      <p>
+        The tool does not check where a file came from. Whether you have the right to modify and
+        republish someone else's animation is a separate question, and it is yours to answer.
+      </p>
+    </details>
+
+    <details>
+      <summary>Why is there no crop option?</summary>
+      <p>
+        Cropping needs a selection rectangle and a per-frame offset to stay stable across the
+        animation. That is a different piece of work from the four operations shipped here, and it is
+        not included. Pretending otherwise would mean shipping a button that fails halfway.
+      </p>
+    </details>
+
+    <details>
+      <summary>What happens to the frame delays?</summary>
+      <p>
+        They are kept unless you change the speed. A file exported at original speed plays for the same
+        duration as the source; a file exported at double speed plays in half the time.
+      </p>
+    </details>
+
+    <details>
+      <summary>How large a file can it open?</summary>
+      <p>
+        The limit is your device's memory rather than a quota. A few tens of megabytes decodes fine on
+        a desktop browser; older phones may be slow because the whole animation is held in memory at
+        once.
+      </p>
+    </details>
+  </div>
+
+  <div class="ad-slot" data-ad="mobile" aria-hidden="true"><!-- ad slot: mobile only --></div>
+</Base>
+
+<script>
+  import '../../scripts/editor-ui.js';
+</script>

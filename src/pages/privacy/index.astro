@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = 'Privacy — Your Files Stay in Your Browser | slimifygif';
+const description =
+  'What slimifygif does with your files (nothing), what is stored in your browser, and what a future advertising partner may set.';
+---
+<Base title={title} description={description} path="/privacy/">
+  <h1>Privacy</h1>
+
+  <h2>1. Effective date</h2>
+  <p>This policy applies from 9 December 2026. If it changes, the date on this page changes with it.</p>
+
+  <h2>2. Your files are processed in your browser</h2>
+  <p>
+    When you load a GIF into either tool on this site, the file is read by your browser's own file API
+    and decoded in the page. It is not uploaded to a server, because this site has no server side that
+    accepts files. There is no upload endpoint, no queue, and no storage bucket holding your animation.
+    Closing the tab discards the file from memory.
+  </p>
+  <p>
+    This is the same statement that appears in the questions section of the home page, and it is meant
+    to be identical in both places. If you ever find the two disagreeing, treat the stricter of the two
+    as the truth and write in.
+  </p>
+
+  <h2>3. Third-party scripts</h2>
+  <p>
+    This site loads no analytics, no tag manager, no session recorder and no social embed. The pages
+    are static HTML with a small amount of JavaScript that runs the tools and the colour switch. There
+    is no tracking pixel to disable.
+  </p>
+  <p>
+    Fonts and icons are served from this domain rather than from a third-party font service, so viewing
+    a page does not send a request to another company.
+  </p>
+
+  <h2>4. Advertising, if and when it is added</h2>
+  <p>
+    The site may in future qualify for advertising, and may use a third-party advertising service such
+    as Google AdSense. If that happens, the advertising service may set or read cookies on your browser
+    in order to serve and measure ads, and may use the information from those cookies to show ads based
+    on your visits to this and other sites.
+  </p>
+  <p>
+    Nothing of the kind is loaded today. The ad containers in the page markup are empty placeholders
+    with no script attached; they exist so the layout does not jump when a decision is made, not because
+    an ad is being served.
+  </p>
+
+  <h2>5. Turning off personalised advertising</h2>
+  <p>
+    If advertising is added and you do not want personalised ads, you can turn them off in your Google
+    account at
+    <a href="https://adssettings.google.com/" rel="nofollow noopener" target="_blank">Google Ads Settings</a>.
+    You can also block or delete cookies in your browser's settings, which stops personalised ads from
+    being built from cookie data but does not remove ads entirely.
+  </p>
+
+  <h2>6. Cookies and browser storage</h2>
+  <p>
+    This site itself sets no cookies. It does use one entry in your browser's local storage, named
+    <code>theme</code>, which remembers whether you chose the light, dark or system colour scheme. It
+    contains one of three words and nothing else, it is not sent anywhere, and it is not linked to your
+    identity.
+  </p>
+  <p>
+    To remove it, open your browser's developer tools, find Local Storage for this domain, and delete
+    the entry — or clear site data for the domain in your browser's privacy settings. The site keeps
+    working; it simply forgets your colour choice.
+  </p>
+  <p>
+    If advertising is added later, that service may set its own cookies under its own policy. Those
+    would be listed in this section when they appear, not before.
+  </p>
+
+  <h2>7. Questions</h2>
+  <p>
+    Write to <strong>contact@slimifygif.com</strong> — the same address is on the
+    <a href="/contact/">contact page</a>. Privacy questions are answered by the same person who
+    maintains the tools.
+  </p>
+</Base>

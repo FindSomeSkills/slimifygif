@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { publishedPosts } from '../../lib/posts.mjs';
+
+const title = 'Blog — Notes on Animations, Size and Quality';
+const description =
+  'Short, practical notes about animated images: why a file gets heavy, what to change first, and which format to ship.';
+const posts = publishedPosts();
+---
+<Base title={title} description={description} path="/blog/">
+  <h1>Notes on animated images</h1>
+  <p class="lede">
+    Short pieces about why animations get heavy and what to change first. One or two a week, each
+    written from the same work the tools do.
+  </p>
+
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <h2><a href={`/blog/${post.slug}/`}>{post.title}</a></h2>
+        <p>{post.description}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

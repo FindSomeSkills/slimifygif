@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = 'Terms of Service — slimifygif';
+const description =
+  'What this site does and does not promise, what you may use it for, and where the limits are. Plain terms for a free browser tool.';
+---
+<Base title={title} description={description} path="/terms/">
+  <h1>Terms of Service</h1>
+  <p class="lede">Effective 2026-12-09. These terms cover both tools on this site and every page around them.</p>
+
+  <h2>1. What the service is</h2>
+  <p>
+    slimifygif provides two free utilities that run in your web browser: one makes an animation smaller,
+    the other edits an animation you already have. There is no account, no sign-up, and no payment.
+  </p>
+  <p>
+    Your file is read by the browser and processed in the page. It is not uploaded to a server, because
+    this site has no server side that accepts files, and no copy is stored anywhere after you close the
+    tab.
+  </p>
+
+  <h2>2. What the tools can and cannot do</h2>
+  <p>
+    The compressor and the editor support these operations: reducing file size, rotating a frame by
+    ninety degrees, changing playback speed, reversing the frame order, thinning frames, and exporting
+    the result as a GIF.
+  </p>
+  <p>
+    <strong>Crop is not implemented. Adding text or stickers is not implemented.</strong> The editor page
+    says the same thing, and no button on this site pretends otherwise. If a feature is not listed in
+    this paragraph, it does not exist yet.
+  </p>
+
+  <h2>3. What is not guaranteed</h2>
+  <p>
+    The site does not guarantee that a particular file can be reduced to a particular size. It does not
+    guarantee that the visual result is lossless — every re-encode loses some information. It does not
+    guarantee that the tools work in every browser, on every device, or with every animation, and it
+    does not guarantee uninterrupted availability.
+  </p>
+  <p>
+    Where a tool cannot reach the target you asked for, it reports the size it did reach rather than
+    presenting a result as successful. Treat that report as the outcome, not as a failure of the page to
+    try hard enough.
+  </p>
+
+  <h2>4. Acceptable use</h2>
+  <p>
+    You may use the tools for personal or commercial work. You may not use them for material that is
+    unlawful, that infringes someone else's rights, that contains malicious code, or that you have no
+    right to process.
+  </p>
+  <p>
+    You may not use the site in a way that degrades it for others: no automated bulk requests, no
+    attempts to overload the hosting, and no scraping of the pages at a rate a person could not produce.
+  </p>
+
+  <h2>5. Intellectual property</h2>
+  <p>
+    The site itself — its pages, text, layout and code — belongs to the person who operates it. The
+    files you bring remain yours. Processing a file here does not transfer any right in it to the site,
+    and the site claims none.
+  </p>
+
+  <h2>6. Advertising</h2>
+  <p>
+    Pages on this site may display advertising served by Google and its partners. Those services may
+    set or read cookies and similar technologies in order to serve and measure ads. The privacy page
+    describes this in more detail, including how to turn off personalised advertising. Where the two
+    pages overlap, both say the same thing on purpose.
+  </p>
+
+  <h2>7. Disclaimer and limitation of liability</h2>
+  <p>
+    The service is provided <strong>as is</strong> and <strong>as available</strong>, without warranties
+    of any kind, whether express or implied, including fitness for a particular purpose. To the extent
+    permitted by law, the operator is not liable for indirect, incidental or consequential loss arising
+    from use of the site — including lost files, lost work, or a deadline missed because an export did
+    not come out as expected.
+  </p>
+  <p>
+    Keep your original file. The site does not keep a copy, so it cannot restore one for you.
+  </p>
+
+  <h2>8. Contact and changes</h2>
+  <p>
+    Questions about these terms go to <strong>contact@slimifygif.com</strong>. If the terms change, the
+    effective date above changes with them, and the current version is always this page.
+  </p>
+  <p>
+    Continued use after a change means you accept the version published here. The privacy page is a
+    separate document and is incorporated into these terms by reference.
+  </p>
+</Base>

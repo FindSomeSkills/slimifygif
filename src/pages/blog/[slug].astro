@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { publishedPosts, findPost } from '../../lib/posts.mjs';
+
+export function getStaticPaths() {
+  return publishedPosts().map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+---
+<Base title={post.title} description={post.description} path={`/blog/${post.slug}/`}>
+  <article>
+    <h1>{post.title}</h1>
+    {post.blocks.map((block) => (
+      <>
+        {block.h && <h2>{block.h}</h2>}
+        {block.p && block.p.map((para) => <p set:html={para} />)}
+      </>
+    ))}
+  </article>
+  <p class="back-link"><a href="/blog/">All notes</a></p>
+</Base>

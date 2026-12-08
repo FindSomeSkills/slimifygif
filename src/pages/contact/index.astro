@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = 'Contact slimifygif — Bug Reports and Privacy Questions';
+const description =
+  'How to reach the person who runs slimifygif: bug reports, privacy questions, and what to include so the reply is useful.';
+---
+<Base title={title} description={description} path="/contact/">
+  <h1>Contact</h1>
+
+  <h2>Where to write</h2>
+  <p>
+    Email: <a href="mailto:contact@slimifygif.com">contact@slimifygif.com</a>
+  </p>
+  <p>
+    This is the only channel. There is no chat widget, no ticket form, and no social account — a single
+    inbox is easier to answer honestly than four places to miss.
+  </p>
+
+  <h2>What this address handles</h2>
+  <ul>
+    <li>A tool that produced a broken file, with the source animation attached if you can share it.</li>
+    <li>A page that says something wrong, or a claim you could not reproduce.</li>
+    <li>A privacy question about what the site stores, which is nothing, or what a future advertising partner might set.</li>
+  </ul>
+
+  <h2>What helps a reply land</h2>
+  <p>
+    Say which page, which browser and version, and what you expected instead. If a file failed, the
+    original animation is worth more than a screenshot of the error. Reports are read in the order they
+    arrive, and a reply goes out as soon as possible — there is one person on this end, so a same-day
+    answer is not promised.
+  </p>
+
+  <h2>Privacy questions</h2>
+  <p>
+    The short version: files are processed in your browser and never uploaded. The longer version,
+    including cookies and third-party scripts, is on the <a href="/privacy/">privacy page</a>.
+  </p>
+</Base>

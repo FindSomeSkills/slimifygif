@@ -1,0 +1,41 @@
+{
+  "name": "site-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A small tool-site scaffold: tool pages, error guides, embed mode, theme tri-state, visual acceptance.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --port 4321",
+    "verify": "node scripts/verify.mjs",
+    "test": "node scripts/test-gifcore.mjs",
+    "test:browser": "node scripts/test-browser.mjs",
+    "deploy": "npm run build && npm run verify && npm test && npm run test:browser && npx wrangler pages deploy dist --project-name slimifygif",
+    "check:mobile": "node scripts/check-mobile.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.6.1",
+    "gifenc": "^1.0.3",
+    "gifuct-js": "^2.1.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.52.0"
+  },
+  "siteTemplate": {
+    "shared": [
+      "src/layouts",
+      "src/styles",
+      "src/components",
+      "scripts",
+      "public/_headers",
+      "public/robots.txt"
+    ],
+    "owned": [
+      "src/lib/site.mjs",
+      "src/pages",
+      "public/_redirects",
+      "src/content"
+    ]
+  }
+}
