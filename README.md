@@ -43,7 +43,7 @@ Astro static build, deployed to Cloudflare Pages.
 npm install
 npm run verify       # 44 static checks on the built HTML
 npm test             # 11 tests on the GIF core
-npm run test:browser # 19 Playwright checks on both tool pages
+npm run test:browser # 20 Playwright checks on both tool pages
 npm run deploy       # runs all three, then uploads dist
 ```
 

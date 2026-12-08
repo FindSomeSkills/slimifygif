@@ -103,16 +103,9 @@ canvas.preview {
 .faq summary { cursor: pointer; font-weight: 600; }
 .faq p { color: var(--muted); }
 
-.ad-slot { margin: 1.6rem 0; }
-.ad-slot[data-ad='inline'] {
-  min-height: 250px; border: 1px dashed var(--line); border-radius: 8px;
-  display: grid; place-items: center; color: var(--muted); font-size: .8rem;
-}
-.ad-slot[data-ad='mobile'] { display: none; }
-@media (max-width: 640px) {
-  .ad-slot[data-ad='inline'] { min-height: 100px; }
-  .ad-slot[data-ad='mobile'] { display: grid; min-height: 250px; border: 1px dashed var(--line); border-radius: 8px; place-items: center; color: var(--muted); font-size: .8rem; }
-}
+/* 广告位只留容器，不占任何空间。真接广告时再给尺寸，那时才需要预留高度。
+   2026-12-09 站长确认：250px 的虚线空框看着像页面坏了，改成零高度。 */
+.ad-slot { display: none; }
 
 .site-foot {
   border-top: 1px solid var(--line); margin-top: 3rem;
