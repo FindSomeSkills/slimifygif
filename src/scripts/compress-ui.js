@@ -24,6 +24,8 @@ function showResult(bytes, filename, message) {
   lastUrl = URL.createObjectURL(new Blob([bytes], { type: 'image/gif' }));
   download.href = lastUrl;
   download.download = filename;
+  // 原样返回时别说「smaller」——那是在骗人
+  download.textContent = bytes === sourceBuf ? 'Download your file' : 'Download smaller GIF';
   download.hidden = false;
   status.textContent = message;
 }
