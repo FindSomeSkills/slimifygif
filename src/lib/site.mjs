@@ -7,7 +7,12 @@ export const SITE = {
   tagline: 'GIF tools that run in your browser',
 };
 
-// 固定 7 页（含 404 之外的其它页），加已发布的博客文章。
+// 全站最近一次改版日期。可见的 Last updated、JSON-LD 的 dateModified、
+// sitemap 的 lastmod 都取这一处，改一处自动同步（模板 §十）。
+export const SITE_UPDATED = '2026-12-18';
+export const SITE_UPDATED_LABEL = '18 December 2026';
+
+// 固定 8 页（含 404 之外的其它页），加已发布的博客文章。
 const STATIC_PAGES = [
   '/',
   '/gif-editor/',
@@ -16,6 +21,7 @@ const STATIC_PAGES = [
   '/contact/',
   '/privacy/',
   '/terms/',
+  '/changelog/',
 ];
 
 export const PAGES = [

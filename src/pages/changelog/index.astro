@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = 'Changelog — What Changed on slimifygif';
+const description =
+  'Every change shipped to the slimifygif GIF tools, with its date: fixes to compression, the file picker, structured data and the embed mode.';
+---
+<Base title={title} description={description} path="/changelog/">
+  <h1>What changed on slimifygif</h1>
+  <p class="lede">
+    A dated record of changes that actually shipped. No roadmap, no promises about what comes next.
+  </p>
+
+  <h2>18 December 2026</h2>
+  <ul>
+    <li>
+      Added structured data: the questions on both tool pages are marked up as FAQ, each tool as a
+      Web application, and each note as a Blog posting. The text is the same text the page shows.
+    </li>
+    <li>
+      Added this changelog and a “Last updated” date on every page. The sitemap now takes its lastmod
+      from the same date.
+    </li>
+    <li>
+      Added PNG icons (16, 32 and 180 pixels) alongside the SVG favicon.
+    </li>
+    <li>
+      Added an embed mode. A tool page with <code>?embed=1</code> loads without the site header and
+      footer; both tool pages now include the iframe snippet.
+    </li>
+    <li>
+      Corrected the About page, which said the site launched with five pages. The sitemap has listed
+      ten pages since launch.
+    </li>
+  </ul>
+
+  <h2>9 December 2026</h2>
+  <ul>
+    <li>Site launched with two tools and ten pages. Sitemap submitted to Google Search Console.</li>
+    <li>
+      Compression fixed. Every file failed with “Compression failed on this file” because of how one
+      encoder library exports itself in two different builds. The import now accepts both. A real
+      browser test was added.
+    </li>
+    <li>
+      The file picker no longer shows the browser’s own button, which appears in the browser’s
+      language; it is now an English “Choose a file” button.
+    </li>
+    <li>Dragging a file onto the upload area now works. The page had said so since launch.</li>
+    <li>
+      The compressor no longer returns a file larger than the one you gave it. A file already under
+      the chosen ceiling comes back untouched, and the link says so.
+    </li>
+    <li>Removed the empty dashed boxes left by the unused ad slots. The containers remain.</li>
+  </ul>
+
+  <h2>12 December 2026</h2>
+  <ul>
+    <li>Search Console: all ten pages indexed.</li>
+  </ul>
+
+  <p class="updated">Last updated 18 December 2026</p>
+</Base>

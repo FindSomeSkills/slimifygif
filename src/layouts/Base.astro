@@ -1,8 +1,8 @@
 ---
-import { SITE, NAV } from '../lib/site.mjs';
+import { SITE, NAV, SITE_UPDATED } from '../lib/site.mjs';
 import '../styles/site.css';
 
-const { title, description, path, noindex = false } = Astro.props;
+const { title, description, path, noindex = false, jsonLd = null } = Astro.props;
 const canonical = new URL(path, SITE.url).href;
 const year = 2026;
 ---
@@ -22,6 +22,10 @@ const year = 2026;
     {!noindex && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+    {jsonLd && (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map((o) => <script type="application/ld+json" is:inline set:html={JSON.stringify(o)} />)}
     <script is:inline>
       // 默认浅色，不跟随系统；三态存在 localStorage。
       (function () {
@@ -33,6 +37,10 @@ const year = 2026;
         }
         document.documentElement.setAttribute('data-theme', t);
       })();
+      // ?embed=1：给别人用 iframe 嵌本页时，去掉导航与页脚，只留工具本体。
+      if (/[?&]embed=1(?:&|$)/.test(location.search)) {
+        document.documentElement.classList.add('embed');
+      }
     </script>
   </head>
   <body>
@@ -62,8 +70,9 @@ const year = 2026;
         <a href="/contact/">Contact</a>
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
+        <a href="/changelog/">Changelog</a>
       </p>
-      <p class="foot-copy">© {year} {SITE.name}</p>
+      <p class="foot-copy">© {year} {SITE.name} · Last updated {SITE_UPDATED}</p>
     </footer>
 
     <script>

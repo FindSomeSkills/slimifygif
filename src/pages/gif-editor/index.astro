@@ -1,17 +1,64 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { SITE_UPDATED_LABEL } from '../../lib/site.mjs';
 
 const title = 'GIF Editor — Rotate, Retime and Trim a GIF You Have';
 const description =
   'A GIF editor for a file you already have: rotate it, change its speed, play it backwards, thin frames, then export. No upload, no account.';
+const faq = [
+  {
+    q: "Does the file leave my computer?",
+    a: "No. It is read with the browser's file API, decoded in this tab, and re-encoded in this tab. There is no server side to this tool, so there is nowhere for the file to go.",
+  },
+  {
+    q: "Can I use this GIF editor on a file I did not make?",
+    a: "The tool does not check where a file came from. Whether you have the right to modify and republish someone else's animation is a separate question, and it is yours to answer.",
+  },
+  {
+    q: "Why is there no crop option?",
+    a: "Cropping needs a selection rectangle and a per-frame offset to stay stable across the animation. That is a different piece of work from the four operations shipped here, and it is not included. Pretending otherwise would mean shipping a button that fails halfway.",
+  },
+  {
+    q: "What happens to the frame delays?",
+    a: "They are kept unless you change the speed. A file exported at original speed plays for the same duration as the source; a file exported at double speed plays in half the time.",
+  },
+  {
+    q: "How large a file can it open?",
+    a: "The limit is your device's memory rather than a quota. A few tens of megabytes decodes fine on a desktop browser; older phones may be slow because the whole animation is held in memory at once.",
+  },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'slimifygif GIF Editor',
+    url: 'https://slimifygif.com/gif-editor/',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any device with a browser',
+    browserRequirements: 'Requires JavaScript',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    isPartOf: { '@type': 'WebSite', name: 'slimifygif', url: 'https://slimifygif.com/' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
 ---
-<Base title={title} description={description} path="/gif-editor/">
+<Base title={title} description={description} path="/gif-editor/" jsonLd={jsonLd}>
   <h1>A GIF editor for the file you already have</h1>
   <p class="lede">
     Open an animation you downloaded or made elsewhere, change it in place, and export. This page does
     not create animations from scratch and does not build one from video or photos — it edits what you
     bring.
   </p>
+
+  <p class="updated">Last updated {SITE_UPDATED_LABEL} · <a href="/changelog/">what changed</a></p>
 
   <section class="tool" aria-labelledby="editor-tool-heading">
     <h2 id="editor-tool-heading" class="sans" style="margin-top:0;font-size:1.05rem">Open a GIF and edit it</h2>
@@ -105,49 +152,19 @@ const description =
 
   <div class="faq">
     <h2>Questions</h2>
-
-    <details>
-      <summary>Does the file leave my computer?</summary>
-      <p>
-        No. It is read with the browser's file API, decoded in this tab, and re-encoded in this tab.
-        There is no server side to this tool, so there is nowhere for the file to go.
-      </p>
-    </details>
-
-    <details>
-      <summary>Can I use this GIF editor on a file I did not make?</summary>
-      <p>
-        The tool does not check where a file came from. Whether you have the right to modify and
-        republish someone else's animation is a separate question, and it is yours to answer.
-      </p>
-    </details>
-
-    <details>
-      <summary>Why is there no crop option?</summary>
-      <p>
-        Cropping needs a selection rectangle and a per-frame offset to stay stable across the
-        animation. That is a different piece of work from the four operations shipped here, and it is
-        not included. Pretending otherwise would mean shipping a button that fails halfway.
-      </p>
-    </details>
-
-    <details>
-      <summary>What happens to the frame delays?</summary>
-      <p>
-        They are kept unless you change the speed. A file exported at original speed plays for the same
-        duration as the source; a file exported at double speed plays in half the time.
-      </p>
-    </details>
-
-    <details>
-      <summary>How large a file can it open?</summary>
-      <p>
-        The limit is your device's memory rather than a quota. A few tens of megabytes decodes fine on
-        a desktop browser; older phones may be slow because the whole animation is held in memory at
-        once.
-      </p>
-    </details>
+    {faq.map(({ q, a }) => (
+      <details>
+        <summary>{q}</summary>
+        <p>{a}</p>
+      </details>
+    ))}
   </div>
+
+  <details class="embed">
+    <summary>Put this editor on your own page</summary>
+    <p>Paste this into your HTML. The iframe loads only the tool: no site header, no footer.</p>
+    <pre><code>&lt;iframe src="https://slimifygif.com/gif-editor/?embed=1" width="680" height="860" loading="lazy" title="GIF editor"&gt;&lt;/iframe&gt;</code></pre>
+  </details>
 
   <div class="ad-slot" data-ad="mobile" aria-hidden="true"><!-- ad slot: mobile only --></div>
 </Base>

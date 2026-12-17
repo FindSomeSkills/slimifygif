@@ -114,3 +114,13 @@ canvas.preview {
 }
 .foot-links { display: flex; flex-wrap: wrap; gap: 1rem; }
 .foot-copy { font-size: .82rem; }
+
+/* 更新日期行（工具页与文章页）与嵌入说明 */
+.updated { font-size: .85rem; color: var(--muted); margin: .2rem 0 .9rem; }
+details.embed { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: .9rem; }
+details.embed summary { cursor: pointer; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .92rem; color: var(--muted); }
+details.embed pre { white-space: pre-wrap; word-break: break-word; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .7rem; font-size: .85rem; }
+
+/* ?embed=1：给别人 iframe 用的时候只留工具本体 */
+html.embed .site-head, html.embed .site-foot, html.embed .ad-slot { display: none; }
+html.embed main { padding-top: 1rem; }

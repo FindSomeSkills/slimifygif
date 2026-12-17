@@ -243,7 +243,46 @@ try {
   check('编辑页：流程跑通', false, String(e).slice(0, 200));
 }
 
+// ---- 3. 结构化数据 / 更新日期 / 嵌入模式 / changelog ----
+try {
+  const { page, errors } = await openPage(`${base}/`);
+  const ld = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent)));
+  const types = ld.map((x) => x['@type']).sort().join(',');
+  check('首页：JSON-LD 两条（WebApplication + FAQPage）', types === 'FAQPage,WebApplication', types);
+  const faq = ld.find((x) => x['@type'] === 'FAQPage');
+  check('首页：FAQPage 六问', (faq?.mainEntity?.length || 0) === 6, String(faq?.mainEntity?.length));
+  const visibleFaq = await page.$$eval('.faq details', (els) => els.length);
+  check('首页：可见 FAQ 数 == 结构化条数', visibleFaq === (faq?.mainEntity?.length || 0), `${visibleFaq} vs ${faq?.mainEntity?.length}`);
+  check('首页：有 Last updated 行', /Last updated 18 December 2026/.test(await page.textContent('body')), '');
+
+  await page.goto(`${base}/gif-editor/`, { waitUntil: 'load' });
+  const ld2 = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent)));
+  check('编辑页：JSON-LD 有 FAQPage（5 问）+ WebApplication', ld2.some((x) => x['@type'] === 'FAQPage' && x.mainEntity?.length === 5) && ld2.some((x) => x['@type'] === 'WebApplication'), ld2.map((x) => x['@type']).join(','));
+
+  await page.goto(`${base}/blog/why-is-my-gif-so-large/`, { waitUntil: 'load' });
+  const ld3 = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent)));
+  const bp = ld3.find((x) => x['@type'] === 'BlogPosting');
+  check('文章页：BlogPosting 带 dateModified', !!bp && bp.dateModified === '2026-12-18' && !!bp.datePublished, bp ? `${bp.datePublished} → ${bp.dateModified}` : '缺失');
+
+  await page.goto(`${base}/changelog/`, { waitUntil: 'load' });
+  check('changelog：200 且有 H1', (await page.title()).includes('Changelog') && (await page.$$eval('h1', (x) => x.length)) === 1, await page.title());
+
+  await page.goto(`${base}/?embed=1`, { waitUntil: 'load' });
+  const emb = await page.evaluate(() => ({ head: getComputedStyle(document.querySelector('.site-head')).display, foot: getComputedStyle(document.querySelector('.site-foot')).display, tool: !!document.querySelector('section.tool') }));
+  check('嵌入模式：页头页脚隐藏、工具仍在', emb.head === 'none' && emb.foot === 'none' && emb.tool, JSON.stringify(emb));
+
+  const sm = await page.request.get(`${base}/sitemap.xml`);
+  const xml = await sm.text();
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  check('sitemap：11 条且含 /changelog/', locs.length === 11 && locs.includes('https://slimifygif.com/changelog/'), String(locs.length));
+  check('新增页面控制台无报错', errors.length === 0, errors.slice(0, 3).join(' | '));
+  await page.close();
+} catch (e) {
+  check('结构化数据/嵌入检查跑通', false, String(e).slice(0, 200));
+}
+
 await browser.close();
+
 if (server) server.close();
 
 const failed = results.filter((r) => !r.ok);

@@ -1,14 +1,27 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { publishedPosts, findPost } from '../../lib/posts.mjs';
+import { SITE_UPDATED, SITE_UPDATED_LABEL } from '../../lib/site.mjs';
 
 export function getStaticPaths() {
   return publishedPosts().map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
 
 const { post } = Astro.props;
+const url = `https://slimifygif.com/blog/${post.slug}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.description,
+  datePublished: '2026-12-09',
+  dateModified: SITE_UPDATED,
+  author: { '@type': 'Organization', name: 'slimifygif', url: 'https://slimifygif.com/' },
+  publisher: { '@type': 'Organization', name: 'slimifygif', url: 'https://slimifygif.com/' },
+  mainEntityOfPage: url,
+};
 ---
-<Base title={post.title} description={post.description} path={`/blog/${post.slug}/`}>
+<Base title={post.title} description={post.description} path={`/blog/${post.slug}/`} jsonLd={jsonLd}>
   <article>
     <h1>{post.title}</h1>
     {post.blocks.map((block) => (
@@ -17,6 +30,7 @@ const { post } = Astro.props;
         {block.p && block.p.map((para) => <p set:html={para} />)}
       </>
     ))}
+    <p class="updated">Last updated {SITE_UPDATED_LABEL}</p>
   </article>
   <p class="back-link"><a href="/blog/">All notes</a></p>
 </Base>

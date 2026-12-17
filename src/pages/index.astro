@@ -1,17 +1,68 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE_UPDATED_LABEL } from '../lib/site.mjs';
 
 const title = 'GIF Compressor — Shrink a GIF File in Your Browser';
 const description =
   'A GIF compressor that runs in your browser: pick a target size, keep the animation, download the smaller file. Nothing is uploaded.';
+const faq = [
+  {
+    q: "Is my file uploaded to a server?",
+    a: "No. The file is read with the browser's own file API and decoded inside this page. Nothing is written to a server, because this tool has no server side that accepts files. Closing the tab discards it from memory. You can confirm it yourself: open the page, switch off the network connection, and the tool still compresses a file you pick from disk.",
+  },
+  {
+    q: "How small can a GIF compressor actually make a file?",
+    a: "It depends on the source, and any fixed percentage quoted up front is a guess. A screen recording with large areas of one colour has plenty of room to give up; a short, grainy animation has almost none. This page reports the size it actually reached, and says so plainly when it cannot hit what you asked for, so you can change a setting instead of wondering what went wrong.",
+  },
+  {
+    q: "Will the animation still play after compressing?",
+    a: "Yes. The output is a normal GIF file with the same frame order and the same delays, unless you deliberately thin frames. Everything that played the original will play the result. If a download looks frozen, open it in a second viewer before blaming the file — some image viewers show only the first frame of an animation by design, and that looks exactly like a broken export.",
+  },
+  {
+    q: "Does it work on a phone?",
+    a: "It runs in the mobile browser using the same code path as the desktop version. Very large animations may be slow on older phones, because the whole file is decoded in memory before anything is written out. That is a limit of the device rather than a quota imposed by this page, and it is the same limit every browser-side editor runs into. A desktop browser is the quicker place to handle a big file.",
+  },
+  {
+    q: "Why does the result sometimes miss the target size?",
+    a: "The compressor walks a fixed ladder: fewer colours first, then smaller dimensions, then fewer frames. If even the last step stays above what you asked for, the page reports the smallest result it reached and leaves the download in place. It will not silently hand you a file that misses the limit, and it will not claim a success it cannot measure.",
+  },
+  {
+    q: "Is there a file size limit on upload?",
+    a: "There is no upload step, so there is no upload limit to hit. The practical ceiling is memory: a very large animation can take several seconds to decode, and a low-memory phone may struggle with the largest files. If one file refuses to open while a similar one works, try it on a desktop browser before assuming the file itself is damaged.",
+  },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'slimifygif GIF Compressor',
+    url: 'https://slimifygif.com/',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any device with a browser',
+    browserRequirements: 'Requires JavaScript',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    isPartOf: { '@type': 'WebSite', name: 'slimifygif', url: 'https://slimifygif.com/' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
 ---
-<Base title={title} description={description} path="/">
+<Base title={title} description={description} path="/" jsonLd={jsonLd}>
   <h1>A GIF compressor that never uploads your file</h1>
   <p class="lede">
     This GIF compressor does one job: pick a GIF, choose how small you need it, and download the
     result — every step happens inside this page, and the file is read by your browser, never sent
     to a server.
   </p>
+
+  <p class="updated">Last updated {SITE_UPDATED_LABEL} · <a href="/changelog/">what changed</a></p>
 
   <section class="tool" aria-labelledby="tool-heading">
     <h2 id="tool-heading" class="sans" style="margin-top:0;font-size:1.05rem">Compress a GIF</h2>
@@ -143,70 +194,19 @@ const description =
 
   <div class="faq">
     <h2>Questions</h2>
-
-    <details>
-      <summary>Is my file uploaded to a server?</summary>
-      <p>
-        No. The file is read with the browser's own file API and decoded inside this page. Nothing is
-        written to a server, because this tool has no server side that accepts files. Closing the tab
-        discards it from memory. You can confirm it yourself: open the page, switch off the network
-        connection, and the tool still compresses a file you pick from disk.
-      </p>
-    </details>
-
-    <details>
-      <summary>How small can a GIF compressor actually make a file?</summary>
-      <p>
-        It depends on the source, and any fixed percentage quoted up front is a guess. A screen
-        recording with large areas of one colour has plenty of room to give up; a short, grainy
-        animation has almost none. This page reports the size it actually reached, and says so plainly
-        when it cannot hit what you asked for, so you can change a setting instead of wondering what
-        went wrong.
-      </p>
-    </details>
-
-    <details>
-      <summary>Will the animation still play after compressing?</summary>
-      <p>
-        Yes. The output is a normal GIF file with the same frame order and the same delays, unless you
-        deliberately thin frames. Everything that played the original will play the result. If a
-        download looks frozen, open it in a second viewer before blaming the file — some image viewers
-        show only the first frame of an animation by design, and that looks exactly like a broken
-        export.
-      </p>
-    </details>
-
-    <details>
-      <summary>Does it work on a phone?</summary>
-      <p>
-        It runs in the mobile browser using the same code path as the desktop version. Very large
-        animations may be slow on older phones, because the whole file is decoded in memory before
-        anything is written out. That is a limit of the device rather than a quota imposed by this
-        page, and it is the same limit every browser-side editor runs into. A desktop browser is the
-        quicker place to handle a big file.
-      </p>
-    </details>
-
-    <details>
-      <summary>Why does the result sometimes miss the target size?</summary>
-      <p>
-        The compressor walks a fixed ladder: fewer colours first, then smaller dimensions, then fewer
-        frames. If even the last step stays above what you asked for, the page reports the smallest
-        result it reached and leaves the download in place. It will not silently hand you a file that
-        misses the limit, and it will not claim a success it cannot measure.
-      </p>
-    </details>
-
-    <details>
-      <summary>Is there a file size limit on upload?</summary>
-      <p>
-        There is no upload step, so there is no upload limit to hit. The practical ceiling is memory:
-        a very large animation can take several seconds to decode, and a low-memory phone may struggle
-        with the largest files. If one file refuses to open while a similar one works, try it on a
-        desktop browser before assuming the file itself is damaged.
-      </p>
-    </details>
+    {faq.map(({ q, a }) => (
+      <details>
+        <summary>{q}</summary>
+        <p>{a}</p>
+      </details>
+    ))}
   </div>
+
+  <details class="embed">
+    <summary>Put this compressor on your own page</summary>
+    <p>Paste this into your HTML. The iframe loads only the tool: no site header, no footer.</p>
+    <pre><code>&lt;iframe src="https://slimifygif.com/?embed=1" width="680" height="720" loading="lazy" title="GIF compressor"&gt;&lt;/iframe&gt;</code></pre>
+  </details>
 
   <div class="ad-slot" data-ad="mobile" aria-hidden="true"><!-- ad slot: mobile only --></div>
 </Base>
