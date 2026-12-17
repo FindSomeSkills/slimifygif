@@ -51,6 +51,7 @@ const jsonLd = [
 ];
 ---
 <Base title={title} description={description} path="/gif-editor/" jsonLd={jsonLd}>
+  <div class="hero">
   <h1>A GIF editor for the file you already have</h1>
   <p class="lede">
     Open an animation you downloaded or made elsewhere, change it in place, and export. This page does
@@ -60,8 +61,10 @@ const jsonLd = [
 
   <p class="updated">Last updated {SITE_UPDATED_LABEL} · <a href="/changelog/">what changed</a></p>
 
+  </div>
+
   <section class="tool" aria-labelledby="editor-tool-heading">
-    <h2 id="editor-tool-heading" class="sans" style="margin-top:0;font-size:1.05rem">Open a GIF and edit it</h2>
+    <h2 id="editor-tool-heading">Open a GIF and edit it</h2>
     <div class="drop" id="drop">
       <span>Drop a GIF here, or choose a file</span>
       <label class="file-btn" for="file">Choose a file</label>

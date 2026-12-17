@@ -83,7 +83,8 @@ try {
         const r = el.getBoundingClientRect();
         return { el: el.tagName.toLowerCase() + (el.id ? '#' + el.id : ''), top: Math.round(r.top), bottom: Math.round(r.bottom), right: Math.round(r.right), inViewport: r.top >= 0 && r.bottom <= vh && r.right <= vw };
       });
-      const ads = [...document.querySelectorAll('.ad-slot')].map((el) => {
+      // display:none 的广告位不占屏幕：先过滤掉，否则它的 rect 是 0,0 会被算成「在第一屏」
+      const ads = [...document.querySelectorAll('.ad-slot')].filter((el) => getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().height > 0).map((el) => {
         const r = el.getBoundingClientRect();
         return { top: Math.round(r.top), bottom: Math.round(r.bottom), inFirstScreen: r.top < vh };
       });

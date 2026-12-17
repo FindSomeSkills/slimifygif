@@ -146,6 +146,7 @@ try {
   const cjk = homeText.match(/[\u4e00-\u9fff]+/g);
   check('首页：渲染出来的文字没有中文', !cjk, cjk ? cjk.slice(0, 3).join(' / ') : '');
   check('首页：原生 file 控件不露出来', (await page.isVisible('#file')) === false, '原生控件可见时会跟浏览器语言显示中文按钮');
+  check('首页：没压缩前下载链接不露出', (await page.isVisible('#download')) === false, 'a.ghost 的 display 曾经把 hidden 顶掉过');
   const adHeights = await page.evaluate(() => [...document.querySelectorAll('.ad-slot')].map((el) => Math.round(el.getBoundingClientRect().height)));
   check('首页：广告位不占页面高度', adHeights.length === 2 && adHeights.every((h) => h === 0), JSON.stringify(adHeights));
 

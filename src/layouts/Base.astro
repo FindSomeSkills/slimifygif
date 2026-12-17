@@ -32,6 +32,9 @@ const year = 2026;
         var saved = null;
         try { saved = localStorage.getItem('theme'); } catch (e) {}
         var t = saved === 'dark' || saved === 'system' ? saved : 'light';
+        var q = null;
+        try { q = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+        if (q === 'dark' || q === 'light') { t = q; try { localStorage.setItem('theme', q); } catch (e) {} }
         if (t === 'system') {
           t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
