@@ -7,6 +7,16 @@ Two GIF tools that run entirely in the browser.
 
 No upload, no account, no server-side processing. The file is read with `File.arrayBuffer()` and every pixel operation happens in the tab.
 
+## What's new
+
+Last updated: 2026-12-22 (latest site change: 2026-12-18)
+
+- 18 December 2026 — FAQ, Web application and Blog posting structured data; a changelog page and a "Last updated" date on every page; PNG icons; an embed mode (`?embed=1`) that loads a tool page without the site header and footer. The About page now correctly says the site launched with ten pages.
+- 12 December 2026 — Search Console: all ten pages indexed.
+- 9 December 2026 — site launched with two tools and ten pages; compression fixed.
+
+Full dated record: <https://slimifygif.com/changelog/>
+
 ## How the compression works
 
 `src/lib/gifcore.js` is a pure module — no DOM, no canvas — so it can be unit-tested in Node:
